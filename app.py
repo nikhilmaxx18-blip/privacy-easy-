@@ -3,7 +3,7 @@ import cv2, numpy as np, pytesseract
 from flask import Flask, request, jsonify, send_file, render_template
 from PIL import Image, ImageOps
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 app.config.update(MAX_CONTENT_LENGTH=10*1024*1024, MAX_FORM_MEMORY_SIZE=1024*1024)
 WEIGHT = {"critical": 45, "high": 30, "medium": 15, "low": 8}
 
