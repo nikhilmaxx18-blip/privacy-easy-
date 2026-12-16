@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screenshot Privacy Tracker</title><style>
+:root{color-scheme:dark;--bg:#101217;--panel:#181b23;--line:#2b303c;--text:#f2f4f8;--mute:#9aa3b5;--blue:#4c7dff;--ok:#3ecf8e;--warn:#f5b544;--bad:#ff5d6c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main,nav,footer{max-width:1040px;margin:auto;padding:0 20px}section{padding:56px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.1rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.03em;max-width:15ch;margin:0 0 16px}p,small{color:var(--mute)}
+nav,footer{display:flex;gap:18px;flex-wrap:wrap;padding-block:18px}a{color:var(--mute);text-decoration:none}nav b{margin-right:auto}
+.btn,button,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;transition:.2s}
+.primary{background:var(--blue);border-color:var(--blue)}button:disabled{opacity:.4;cursor:default}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card span{display:inline-block;border-radius:4px}.hit{outline:2px solid var(--bad)}.blur{filter:blur(5px);user-select:none}
+#drop{border:2px dashed var(--line);border-radius:14px;padding:30px;text-align:center}#drop.over{border-color:var(--blue)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}#view{overflow:auto;max-height:75vh;border:1px solid var(--line);border-radius:10px}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}[hidden]{display:none!important}
+#ring{width:130px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--s)*1%),var(--line) 0)}
+#ring b{background:var(--bg);width:104px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:2rem}
+</style></head><body>
+<nav><b>Screenshot Privacy Tracker</b><a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#scanner">Scan</a></nav>
+<main>
+<section><h1>Before You Share, Check What You Reveal.</h1>
+<p>Your screenshots may contain more personal information than you realise. Scan, detect and protect sensitive information in seconds.<br><small>Your Screenshots. Your Privacy. Your Control.</small></p>
+<div class="bar"><a class="btn primary" href="#scanner">Scan a Screenshot</a><a class="btn" href="#how">How It Works</a></div>
+<div class="grid" aria-label="Illustration with made-up data">
+<div class="card"><small>Original</small><p>Hi Sam, mail me at<br><span>ana@example.com</span><br>Your code is <span>481920</span></p></div>
+<div class="card"><small>Detected</small><p>Hi Sam, mail me at<br><span class="hit">ana@example.com</span><br>Your code is <span class="hit">481920</span></p></div>
+<div class="card"><small>Protected</small><p>Hi Sam, mail me at<br><span class="blur">xxxxxxxxxxxxxxx</span><br>Your code is <span class="blur">000000</span></p></div></div></section>
+
+<section id="scanner"><h2>Scan a screenshot</h2>
+<div id="drop"><p>Drop a PNG or JPEG here (10 MB max)</p><button id="browse">Browse files</button><input id="file" type="file" accept="image/png,image/jpeg" hidden></div>
+<div id="work" hidden>
+<div class="bar"><small id="info"></small><button id="replace">Replace</button><button id="remove">Remove</button><button id="scan" class="primary">SCAN FOR PRIVACY RISKS</button></div>
+<div class="bar"><button id="toggle" disabled>Show protected</button><button id="side" disabled>Compare side by side</button><label>Zoom <input id="zoom" type="range" min="100" max="400" value="100"></label><label>Strength <input id="str" type="range" min="1" max="10" value="5"></label><select id="mode" aria-label="Cover style"><option value="blur">Blur</option><option value="solid">Solid block (safest)</option></select></div>
+<p id="msg" role="status"></p><div class="grid" id="views"><div id="view"><canvas id="cv"></canvas></div><div id="second" hidden><img id="prot" alt="Protected screenshot" style="width:100%"></div></div>
+<p><small>Drag on the original to cover anything the scan missed.</small></p>
+<div id="results" hidden><div class="bar"><div id="ring"><b id="num"></b></div><div><h3 id="status"></h3><p id="summary"></p></div></div><div class="grid" id="list"></div></div>
+<div class="bar"><button id="dl" class="primary" disabled>DOWNLOAD PROTECTED SCREENSHOT</button></div></div></section>
+
+<section id="how"><h2>How it works</h2><ol><li>Upload your screenshot.</li><li>Scan for sensitive information.</li><li>Review detected privacy risks.</li><li>Blur exposed information automatically.</li><li>Download your protected screenshot.</li></ol></section>
+<section id="features"><h2>Features</h2><div class="grid"><div class="card">Automatic sensitive information detection</div><div class="card">OCR text extraction with Tesseract</div><div class="card">Rule-based risk score: critical 45, high 30, medium 15, low 8, capped at 100; any critical item scores at least 70</div><div class="card">Selective blurring, plus manual areas</div><div class="card">Before-and-after comparison</div><div class="card">Processing on this app’s server only</div></div></section>
+<section id="privacy"><h2>Your Privacy Comes First.</h2><p>Privacy policy: your screenshot is sent to the server running this app and processed there. No external AI service receives it. The app keeps no database or copy of uploads or extracted text. Large uploads and OCR use short-lived temporary files that are deleted after each request; a server crash could leave one behind. Detection can miss things, so check the result before sharing.</p></section>
+<section id="about"><h2>About</h2><p>A tool for students, professionals and businesses who share screenshots.</p></section>
+</main>
+<footer><a href="#about">About</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#privacy">Privacy Policy</a>{% if contact %}<a href="mailto:{{contact}}">Contact</a>{% else %}<span><small>Contact: set CONTACT_EMAIL</small></span>{% endif %}</footer>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+let file,img,prot,url,items=[],show=false,start,seq=0,scanned=false;
+const say=t=>$('msg').textContent=t;
+function reset(){seq++;file=img=prot=null;items=[];show=scanned=false;$('file').value='';$('work').hidden=$('results').hidden=$('second').hidden=true;$('drop').hidden=false;lock();say('')}
+function lock(){$('dl').disabled=$('toggle').disabled=$('side').disabled=!prot;$('toggle').textContent=show?'Show original':'Show protected'}
+function load(f){if(!f)return;reset();$('work').hidden=false;
+ if(!/image\/(png|jpeg)/.test(f.type)||f.size>10485760){$('work').hidden=true;return alert('Choose a PNG or JPEG under 10 MB.')}
+ const i=new Image();i.onload=()=>{file=f;img=i;cv.width=i.width;cv.height=i.height;$('drop').hidden=true;$('info').textContent=`${f.name} (${(f.size/1024).toFixed(0)} KB)`;draw()};
+ i.onerror=()=>{reset();alert('That image could not be read.')};i.src=URL.createObjectURL(f)}
+function draw(box){if(!img)return;ctx.drawImage(show&&prot?prot:img,0,0,cv.width,cv.height);if(show)return;ctx.lineWidth=Math.max(2,cv.width/500);
+ for(const i of items.filter(i=>i.on)){ctx.strokeStyle='#ff5d6c';ctx.strokeRect(...i.box)}if(box){ctx.strokeStyle='#4c7dff';ctx.strokeRect(...box)}}
+async function post(path,extra){const d=new FormData();d.append('image',file);for(const k in extra)d.append(k,extra[k]);
+ const r=await fetch(path,{method:'POST',body:d});if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'The server could not process this image.');return r}
+async function protect(){const n=++seq;prot=null;lock();const boxes=items.filter(i=>i.on).map(i=>i.box);
+ if(!boxes.length&&!scanned){show=false;return draw()}
+ try{const b=await(await post('/protect',{boxes:JSON.stringify(boxes),strength:$('str').value,mode:$('mode').value})).blob();
+  const i=new Image();if(url)URL.revokeObjectURL(url);i.src=url=URL.createObjectURL(b);await i.decode();if(n!==seq)return;prot=i;$('prot').src=url;lock();draw();say(boxes.length?'Protected image ready. Inspect it before sharing.':'Nothing is covered. Check the image yourself before sharing.')}
+ catch(e){if(n===seq)say(e.message)}}
+function render(){const off=items.filter(i=>!i.on).length,flag=items.filter(i=>i.review).length;
+ $('list').replaceChildren(...items.map((i,n)=>{const d=document.createElement('div');d.className='card';
+  const t=document.createElement('p');t.textContent=`${i.category}: ${i.level} risk. ${i.masked||''} ${i.reason}. At x ${i.box[0]}, y ${i.box[1]}. ${i.on?'Covered':'NOT covered'}.${i.review?' Low OCR confidence: check manually.':''}`;
+  const b=document.createElement('button');b.textContent=i.manual?'Undo selection':i.on?'Uncover':'Cover';
+  b.onclick=()=>{i.manual?items.splice(n,1):i.on=!i.on;render();protect()};d.append(t,b);return d}));
+ const c=l=>items.filter(i=>!i.manual&&i.level===l).length;
+ $('summary').textContent=`${items.filter(i=>!i.manual).length} detected: ${c('critical')} critical, ${c('high')} high, ${c('medium')} medium, ${c('low')} low. ${off?off+' left uncovered.':flag?flag+' need a manual check.':items.length?'All listed areas are covered.':'No sensitive information detected. This is not a guarantee.'}`}
+$('scan').onclick=async()=>{const n=++seq,f=file;$('scan').disabled=true;say('Reading text…');
+ try{const r=await(await post('/scan')).json();if(f!==file)return;items=[...r.items.map(i=>({...i,on:true})),...items.filter(i=>i.manual)];scanned=true;
+  $('results').hidden=false;$('num').textContent=r.score;$('status').textContent=r.status;
+  $('ring').style.cssText=`--s:${r.score};--c:var(--${r.status=='SAFE'?'ok':r.status=='WARNING'?'warn':'bad'})`;render();await protect()}
+ catch(e){say(e.message)}finally{$('scan').disabled=false}};
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+const rect=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1])].map(Math.round);
+cv.onpointerdown=e=>{if(!show){start=pt(e);cv.setPointerCapture(e.pointerId)}};
+cv.onpointermove=e=>{if(start)draw(rect(start,pt(e)))};
+cv.onpointerup=e=>{if(!start)return;const box=rect(start,pt(e));start=null;if(box[2]<4||box[3]<4)return draw();
+ items.push({category:'Manual area',level:'user-chosen',reason:'You selected it',box,on:true,manual:true});$('results').hidden=false;render();draw();protect()};
+cv.onpointercancel=()=>{start=null;draw()};
+$('browse').onclick=$('replace').onclick=()=>$('file').click();$('file').onchange=e=>load(e.target.files[0]);$('remove').onclick=reset;
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');load(e.dataTransfer.files[0])};
+$('toggle').onclick=()=>{show=!show;lock();draw()};$('side').onclick=()=>{$('second').hidden=!$('second').hidden;show=false;lock();draw()};
+$('zoom').oninput=e=>cv.style.width=$('prot').style.width=e.target.value+'%';$('second').style.overflow='auto';
+$('str').onchange=$('mode').onchange=()=>{if(prot||items.length)protect()};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='protected-screenshot.png';a.click()};
+</script></body></html>

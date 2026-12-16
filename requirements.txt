@@ -1,0 +1,5 @@
+flask>=3.1
+pytesseract
+opencv-python-headless
+numpy
+Pillow
